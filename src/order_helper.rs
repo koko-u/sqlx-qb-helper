@@ -17,9 +17,9 @@ where
         }
     }
 
-    pub fn add<F, R>(&mut self, f: F) -> &mut Self
+    pub fn add<F>(&mut self, f: F) -> &mut Self
     where
-        for<'a> F: FnOnce(&'a mut sqlx::QueryBuilder<DB>) -> R + 'a,
+        for<'a> F: FnOnce(&'a mut sqlx::QueryBuilder<DB>) -> &'a mut sqlx::QueryBuilder<DB>,
     {
         if self.has_order {
             self.query.push(", ");
@@ -33,9 +33,9 @@ where
         self
     }
 
-    pub fn add_if<F, R>(&mut self, condition: bool, f: F) -> &mut Self
+    pub fn add_if<F>(&mut self, condition: bool, f: F) -> &mut Self
     where
-        for<'a> F: FnOnce(&'a mut sqlx::QueryBuilder<DB>) -> R + 'a,
+        for<'a> F: FnOnce(&'a mut sqlx::QueryBuilder<DB>) -> &'a mut sqlx::QueryBuilder<DB>,
     {
         if condition {
             self.add(f);

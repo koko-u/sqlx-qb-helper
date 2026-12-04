@@ -183,9 +183,7 @@ mod tests {
         {
             let mut order_by = OrderBy::new(&mut query);
 
-            order_by.push(|q| {
-                q.push("name ASC");
-            });
+            order_by.add(|q| q.push("name ASC"));
         }
 
         require!(query.sql() == "SELECT * FROM products ORDER BY name ASC");
@@ -199,15 +197,9 @@ mod tests {
             let mut order_by = OrderBy::new(&mut query);
 
             order_by
-                .push(|q| {
-                    q.push("name ASC");
-                })
-                .push(|q| {
-                    q.push("price DESC");
-                })
-                .push(|q| {
-                    q.push("created_at DESC");
-                });
+                .add(|q| q.push("name ASC"))
+                .add(|q| q.push("price DESC"))
+                .add(|q| q.push("created_at DESC"));
         }
 
         require!(
@@ -229,12 +221,8 @@ mod tests {
             let mut order_by = OrderBy::new(&mut query);
 
             order_by
-                .push_if(false, |q| {
-                    q.push("name ASC");
-                })
-                .push_if(true, |q| {
-                    q.push("price DESC");
-                });
+                .add_if(false, |q| q.push("name ASC"))
+                .add_if(true, |q| q.push("price DESC"));
         }
 
         require!(query.sql() == "SELECT * FROM products ORDER BY price DESC");
@@ -247,9 +235,7 @@ mod tests {
         {
             let mut order_by = OrderBy::new(&mut query);
 
-            order_by.push_if(false, |q| {
-                q.push("name ASC");
-            });
+            order_by.add_if(false, |q| q.push("name ASC"));
         }
 
         require!(query.sql() == "SELECT * FROM products");
@@ -274,13 +260,7 @@ mod tests {
         {
             let mut order_by = OrderBy::new(&mut query);
 
-            order_by
-                .push(|q| {
-                    q.push("name ASC");
-                })
-                .push(|q| {
-                    q.push("price DESC");
-                });
+            order_by.add(|q| q.push("name ASC")).add(|q| q.push("price DESC"));
         }
 
         require!(
