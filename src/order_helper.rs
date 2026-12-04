@@ -17,7 +17,7 @@ where
         }
     }
 
-    pub fn push(&mut self, f: impl FnOnce(&mut sqlx::QueryBuilder<DB>)) -> &mut Self {
+    pub fn add<T>(&mut self, f: impl FnOnce(&mut sqlx::QueryBuilder<DB>) -> T) -> &mut Self {
         if self.has_order {
             self.query.push(", ");
         } else {
@@ -25,14 +25,18 @@ where
             self.has_order = true;
         }
 
-        f(self.query);
+        let _ = f(self.query);
 
         self
     }
 
-    pub fn push_if(&mut self, condition: bool, f: impl FnOnce(&mut sqlx::QueryBuilder<DB>)) -> &mut Self {
+    pub fn add_if<T>(
+        &mut self,
+        condition: bool,
+        f: impl FnOnce(&mut sqlx::QueryBuilder<DB>) -> T,
+    ) -> &mut Self {
         if condition {
-            self.push(f);
+            self.add(f);
         }
 
         self
